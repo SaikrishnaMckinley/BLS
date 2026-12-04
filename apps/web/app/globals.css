@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "@blsa/ui/styles.css";
+
+@source "../../../packages/ui/src";
+
+@custom-variant hocus (&:hover, &:focus-visible);
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold) 45%, transparent);
+    color: var(--color-purple-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .font-display {
+    font-optical-sizing: auto;
+  }
+}
+
+/* Long-form Bulletin typography */
+@layer components {
+  .article-body {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--color-ink) 92%, var(--color-purple-deep));
+    font-optical-sizing: auto;
+  }
+
+  .article-body > p + p {
+    margin-top: 1.15em;
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 4.6em;
+    line-height: 0.8;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--color-purple);
+    font-weight: 400;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-editorial);
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible,
+  .group:hover .link-underline {
+    background-size: 100% 1px;
+  }
+
+  .paper-grain {
+    background-image: radial-gradient(color-mix(in oklab, var(--color-purple-deep) 6%, transparent) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+  }
+}
+
+/* Radix state animations */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes sheet-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+
+.sheet-overlay[data-state="open"] { animation: fade-in 0.3s var(--ease-editorial); }
+.sheet-overlay[data-state="closed"] { animation: fade-out 0.25s ease-in; }
+.sheet-content[data-state="open"] { animation: sheet-in 0.45s var(--ease-editorial); }
+.sheet-content[data-state="closed"] { animation: sheet-out 0.3s ease-in; }
+.accordion-content[data-state="open"] { animation: accordion-down 0.35s var(--ease-editorial); }
+.accordion-content[data-state="closed"] { animation: accordion-up 0.25s ease-in; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-overlay, .sheet-content, .accordion-content { animation: none !important; }
+}
+
+@media print {
+  header[data-site-header], footer[data-site-footer], [data-no-print] {
+    display: none !important;
+  }
+
+  .article-body {
+    font-size: 11pt;
+    color: #000;
+  }
+}
