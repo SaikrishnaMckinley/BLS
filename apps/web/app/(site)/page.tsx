@@ -6,10 +6,12 @@ import { HomeEvents } from "@/components/home/events";
 import { HomeHero } from "@/components/home/hero";
 import { HomeImpact } from "@/components/home/impact";
 import { HomeIntro } from "@/components/home/intro";
+import { HomeMission } from "@/components/home/mission";
 import { HomeStore } from "@/components/home/store";
 import { HomeStories } from "@/components/home/stories";
 import { getEdition } from "@/lib/data/bulletin";
 import { getStories } from "@/lib/data/community";
+import { HOME_MISSION_DEFAULT } from "@/lib/content/home-defaults";
 import { getPage } from "@/lib/data/content";
 import { getEvents } from "@/lib/data/events";
 import { pageMetadata } from "@/lib/seo";
@@ -35,10 +37,13 @@ export default async function HomePage() {
 
   const upcoming = events.filter((event) => !event.isPast);
 
+  const mission = page.content.mission ?? HOME_MISSION_DEFAULT;
+
   return (
     <>
       <HomeHero hero={page.content.hero} media={page.media} />
       <HomeIntro intro={page.content.intro} media={page.media} />
+      <HomeMission mission={mission} />
       <HomeStories section={page.content.stories} stories={stories} />
       <HomeCommunity community={page.content.community} media={page.media} />
       <HomeImpact impact={page.content.impact} media={page.media} />

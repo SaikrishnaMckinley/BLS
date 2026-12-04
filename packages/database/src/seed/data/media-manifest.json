@@ -44,6 +44,28 @@
     }
   },
   {
+    "slug": "bls-fenway-building",
+    "path": "/images/bulletin/campus/bls-fenway-building.jpg",
+    "category": "campus",
+    "width": 1024,
+    "height": 338,
+    "nativeWidth": 1024,
+    "nativeHeight": 338,
+    "upscaled": false,
+    "mimeType": "image/jpeg",
+    "alt": "The Boston Latin School building on Avenue Louis Pasteur, with red brick façade and classical columns at the entrance.",
+    "caption": null,
+    "credit": "Boston Latin School",
+    "placement": "Homepage mission band",
+    "blurDataUrl": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMABAAA4BaJZACdAEPS6ieHvuAAP7zrjGNau0j+8+oNqZ9ryaFN97OBWIHf18VXYPbYDkc1gk/DmWpAkHx5QJczMWYYAAA",
+    "provenance": {
+      "kind": "official",
+      "source": "bls.org",
+      "page": null,
+      "xref": null
+    }
+  },
+  {
     "slug": "paul-mockapetris-landscape",
     "path": "/images/bulletin/alumni/paul-mockapetris-landscape.jpg",
     "category": "alumni",

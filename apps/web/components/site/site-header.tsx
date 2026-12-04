@@ -39,8 +39,8 @@ export function SiteHeader() {
       )}
     >
       <div className={cn("container-page flex items-center justify-between gap-6 transition-[height] duration-500 ease-editorial", scrolled ? "h-[4.25rem]" : "h-20 lg:h-24")}>
-        <Link href="/" className="shrink-0 rounded-sm" aria-label="Boston Latin School Association — home">
-          <Logo />
+        <Link href="/" className="shrink-0 rounded-sm" aria-label="Boston Latin School — home">
+          <Logo size={scrolled ? "default" : "large"} />
         </Link>
 
         <DesktopNav />

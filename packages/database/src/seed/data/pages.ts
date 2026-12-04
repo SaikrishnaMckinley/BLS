@@ -15,6 +15,12 @@ export const home: HomeContent = {
     primaryCta: { label: "Discover Boston Latin School", href: "/bls" },
     secondaryCta: { label: "Explore the BLSA Community", href: "/blsa" },
   },
+  mission: {
+    title: "BLS Mission",
+    statement:
+      "Boston Latin School seeks to ground its students in a contemporary classical education as preparation for successful college studies, responsible and engaged citizenship, and a rewarding life.",
+    media: "bls-fenway-building",
+  },
   intro: {
     eyebrow: "Sumus Primi · We Are First",
     title: "America’s first public school, still asking better questions.",

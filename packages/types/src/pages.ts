@@ -23,6 +23,7 @@ export type FaqItem = { question: string; answer: string };
 
 export type HomeContent = {
   hero: HeroContent;
+  mission: { title: string; statement: string; media: string };
   intro: SectionIntro & { body: string[]; stats: Stat[]; media: string[] };
   stories: SectionIntro;
   community: SectionIntro & { body: string; pillars: TitledText[]; media: string; quote: { text: string; attribution: string } };
