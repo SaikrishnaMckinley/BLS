@@ -63,7 +63,7 @@ Set these for **Production** (and Preview if you want preview DBs):
 | Variable | Required | Notes |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | Neon **pooled** connection string |
-| `NEXT_PUBLIC_SITE_URL` | Yes | `https://your-domain.org` (no trailing slash) |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Full `https://…` URL (e.g. `https://bls.vercel.app`). **Not** a password or other secret—must be a valid URL or the build fails. |
 | `ADMIN_SESSION_SECRET` | Yes | Random string, **32+ characters** |
 | `ADMIN_SEED_EMAIL` | For seed | Admin login email |
 | `ADMIN_SEED_PASSWORD` | For seed | Strong password (not the sample in `.env.example`) |

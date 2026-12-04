@@ -1,7 +1,28 @@
 import { contact, site, social } from "@blsa/config";
 import type { Metadata } from "next";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+function normalizeOrigin(raw: string): string | null {
+  const trimmed = raw.trim().replace(/\/$/, "");
+  try {
+    return new URL(trimmed.includes("://") ? trimmed : `https://${trimmed}`).origin;
+  } catch {
+    return null;
+  }
+}
+
+/** Canonical public site origin for metadata, sitemap, and JSON-LD. */
+export function resolveSiteUrl(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
+  if (fromEnv) {
+    const parsed = normalizeOrigin(fromEnv);
+    if (parsed) return parsed;
+  }
+  const vercel = process.env.VERCEL_URL?.trim();
+  if (vercel) return `https://${vercel.replace(/\/$/, "")}`;
+  return "http://localhost:3000";
+}
+
+export const siteUrl = resolveSiteUrl();
 
 type MetaInput = {
   title: string;
