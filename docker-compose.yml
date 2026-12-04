@@ -1,0 +1,23 @@
+name: blsa-platform
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: blsa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blsa_platform
+      POSTGRES_USER: blsa
+      POSTGRES_PASSWORD: blsa_local_dev
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - blsa-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blsa -d blsa_platform"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  blsa-pgdata:

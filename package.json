@@ -1,0 +1,32 @@
+{
+  "name": "blsa-platform",
+  "private": true,
+  "description": "Boston Latin School Association — premium digital platform",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/ensure-db.mjs && turbo run dev --filter=@blsa/web",
+    "build": "turbo run build",
+    "start": "pnpm --filter @blsa/web start",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @blsa/database db:generate",
+    "db:migrate": "pnpm --filter @blsa/database db:migrate",
+    "db:seed": "pnpm --filter @blsa/database db:seed",
+    "db:reset": "pnpm --filter @blsa/database db:reset",
+    "db:health": "pnpm --filter @blsa/database db:health",
+    "db:studio": "pnpm --filter @blsa/database db:studio",
+    "setup": "pnpm db:up && pnpm db:migrate && pnpm db:seed",
+    "assets:extract": "python3 scripts/extract-pdf-assets/extract_raw.py assets-source/BLSA_Bulletin_2026_8.pdf .tooling/raw",
+    "assets:curate": "python3 scripts/optimize-images/curate.py .tooling/raw .tooling/web/img .",
+    "assets:upscale-mockapetris": "pnpm --filter @blsa/web exec node scripts/upscale-bulletin-slugs.mjs"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13",
+    "typescript": "5.9.3"
+  }
+}
